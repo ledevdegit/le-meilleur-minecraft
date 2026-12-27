@@ -1,0 +1,146 @@
+#include <vector>
+#ifndef _WIN32
+#include <unistd.h>
+#endif
+
+#include <libreborn/config.h>
+#include <libreborn/log.h>
+#include <libreborn/env/env.h>
+
+// Process CMake Options
+#cmakedefine01 MCPI_USE_PREBUILT_ARMHF_TOOLCHAIN
+static RebornConfig::PackagingType get_packaging_type() {
+    const std::string value = "@MCPI_PACKAGING_TYPE@";
+    if (value == "none") {
+        return RebornConfig::PackagingType::NONE;
+    } else if (value == "zip") {
+        return RebornConfig::PackagingType::ZIP;
+    } else if (value == "appimage") {
+        return RebornConfig::PackagingType::APPIMAGE;
+    } else if (value == "flatpak") {
+        return RebornConfig::PackagingType::FLATPAK;
+    } else if (value == "debian") {
+        return RebornConfig::PackagingType::DEBIAN;
+    } else {
+        IMPOSSIBLE();
+    }
+}
+
+// Main Config
+const RebornConfig reborn_config = {
+    // General
+    .general = {
+        .version = "@MCPI_VERSION@",
+        .author = "@MCPI_AUTHOR@",
+        .arch = "@MCPI_ARCH@"
+    },
+
+    // App Information
+    .app = {
+        .title = "@MCPI_APP_TITLE@",
+        .id = "@MCPI_APP_ID@",
+        .name = "@MCPI_APP_NAME@",
+        .description = "@MCPI_APP_DESCRIPTION@"
+    },
+
+    // Extra Options
+    .extra = {
+        .download_timeout = "@MCPI_DOWNLOAD_TIMEOUT@",
+        .skin_server = "@MCPI_SKIN_SERVER@",
+        .discord_invite = "@MCPI_DISCORD_INVITE@",
+        .repo_url = "@MCPI_REPO@"
+    },
+
+    // Documentation
+    .docs = {
+        .base = "@MCPI_DOCS@",
+        .getting_started = "@MCPI_DOCS@GETTING_STARTED.md",
+        .changelog = "@MCPI_CHANGELOG@"
+    },
+
+    // Internal
+    .internal = {
+        .use_prebuilt_armhf_toolchain = MCPI_USE_PREBUILT_ARMHF_TOOLCHAIN,
+        .sdk_dir = "@MCPI_SDK_DIR@"
+    },
+
+    // Game Information
+    .game = {
+        .version = "@MCPI_GAME_VERSION@",
+        .download_url = "@MCPI_GAME_DOWNLOAD_URL@",
+        .download_user_agent = "@MCPI_GAME_DOWNLOAD_USER_AGENT@"
+    },
+
+    // Packaging
+    .packaging = get_packaging_type(),
+
+    // Updater
+    .updater = {
+        .json_url = "@MCPI_UPDATER_JSON_URL@",
+        .version_placeholder = "@MCPI_UPDATER_VERSION_PLACEHOLDER@",
+        .web_url = "@MCPI_UPDATER_WEB_URL@",
+        .appimage_download_url = "@MCPI_APPIMAGE_DOWNLOAD_URL@"
+    }
+};
+
+// Detect WSL
+static bool is_wsl() {
+#ifdef _WIN32
+    return true;
+#else
+    // https://superuser.com/a/1749811
+    return access("/usr/bin/wslinfo", X_OK) == 0;
+#endif
+}
+
+// Fancy Version Name
+std::string reborn_get_fancy_version() {
+    // Add Packaging Info
+    std::vector<std::string> extras;
+    switch (reborn_config.packaging) {
+        case RebornConfig::PackagingType::APPIMAGE: extras.emplace_back("AppImage"); break;
+        case RebornConfig::PackagingType::FLATPAK: extras.emplace_back("Flatpak"); break;
+        case RebornConfig::PackagingType::DEBIAN: extras.emplace_back("Debian");  break;
+        default: {}
+    }
+    if (is_wsl()) {
+        extras.emplace_back("WSL");
+    }
+    // Return
+    std::string ret = std::string("v") + reborn_config.general.version;
+    for (const std::string &extra : extras) {
+        ret += " (" + extra + ')';
+    }
+    return ret;
+}
+
+// Package Managers
+bool reborn_is_using_package_manager() {
+    const RebornConfig::PackagingType &type = reborn_config.packaging;
+    return type == RebornConfig::PackagingType::FLATPAK || type == RebornConfig::PackagingType::DEBIAN;
+}
+
+// Runtime Configuration
+bool reborn_is_headless() {
+    static bool ret;
+    static bool is_set = false;
+    if (!is_set) {
+        ret = reborn_is_server();
+        if (getenv_safe(_MCPI_FORCE_HEADLESS_ENV).has_value()) {
+            ret = true;
+        } else if (getenv_safe(_MCPI_FORCE_NON_HEADLESS_ENV).has_value()) {
+            ret = false;
+        }
+        is_set = true;
+    }
+    return ret;
+}
+bool reborn_is_server() {
+    static bool ret;
+    static bool is_set = false;
+    if (!is_set) {
+        ret = getenv_safe(_MCPI_SERVER_MODE_ENV).has_value();
+        is_set = true;
+    }
+    return ret;
+}

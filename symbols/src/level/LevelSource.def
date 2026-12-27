@@ -1,0 +1,15 @@
+size 0x4;
+
+vtable 0x10fb58;
+vtable-size 0x28;
+
+generate-custom-wrapper;
+
+virtual-method int getTile(int x, int y, int z) = 0x8;
+virtual-method bool isEmptyTile(int x, int y, int z) = 0xc;
+virtual-method float getBrightness(int x, int y, int z) = 0x10;
+virtual-method int getData(int x, int y, int z) = 0x14;
+virtual-method const Material *getMaterial(int x, int y, int z) = 0x18;
+virtual-method bool isSolidRenderTile(int x, int y, int z) = 0x1c;
+virtual-method bool isSolidBlockingTile(int x, int y, int z) = 0x20;
+virtual-method Biome *getBiome(int x, int z) = 0x24;

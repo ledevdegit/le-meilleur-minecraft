@@ -16,7 +16,22 @@ Jeu de construction et d'aventure dans l'esprit de Minecraft, basé sur le proje
 
 ## Statut
 
-Projet au démarrage — étape 1 en cours.
+Projet au démarrage — étape 1 en cours : le code de Reborn 3.0.4 est intégré, la compilation est automatisée par GitHub Actions.
+
+## Compiler la version PC
+
+Prérequis : [Node.js](https://nodejs.org/) et Git.
+
+```sh
+git clone --recursive https://github.com/ledevdegit/le-meilleur-minecraft.git
+cd le-meilleur-minecraft
+node scripts/install-dependencies.mjs build AMD64
+node scripts/build.mjs appimage AMD64
+```
+
+Sous Windows (via WSL) : `node scripts/build.mjs zip windows`.
+
+La documentation détaillée se trouve dans `docs/INSTALL.md`. Le workflow `.github/workflows/build.yml` compile automatiquement le jeu à chaque push (AppImage Linux et zip Windows).
 
 ## Crédits
 

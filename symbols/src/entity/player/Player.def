@@ -1,0 +1,24 @@
+extends Mob;
+
+vtable 0x10de70;
+
+virtual-method void drop(ItemInstance *item_instance, bool is_death) = 0x208;
+virtual-method void stopSleepInBed(bool param_1, bool param_2, bool param_3) = 0x228;
+virtual-method void openTextEdit(TileEntity *sign) = 0x230;
+virtual-method void displayClientMessage(const std::string &message) = 0x21c;
+
+method int isUsingItem() = 0x8f15c;
+method void stopUsingItem() = 0x8f514;
+method void startUsingItem(ItemInstance *item_instance, int use_duration) = 0x8f4b8;
+method ItemInstance *getArmor(int slot) = 0x8fda4;
+method void setArmor(int slot, const ItemInstance *item) = 0x8fde0;
+method bool isHurt() = 0x8fb44;
+method bool hasRespawnPosition() = 0x8fd9c;
+method Pos getRespawnPosition() = 0x8fc84;
+method void setRespawnPosition(const Pos &pos) = 0x8fca0;
+
+property Inventory *inventory = 0xbe0;
+property std::string username = 0xbf4;
+property ItemInstance itemBeingUsed = 0xc34;
+property SimpleFoodData foodData = 0xc00;
+property Abilities abilities = 0xbfc;

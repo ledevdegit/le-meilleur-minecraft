@@ -1,0 +1,2 @@
+static-property LightLayer Block = 0x17be94;
+static-property LightLayer Sky = 0x17be90;

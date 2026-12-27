@@ -1,0 +1,45 @@
+# $schema "https://json.schemastore.org/github-workflow.json"
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-linux:
+    name: Build (Linux AMD64)
+    runs-on: ubuntu-latest
+    container: node:lts-bookworm
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+      - name: Install Dependencies
+        run: ./scripts/install-dependencies.mjs build AMD64
+      - name: Build
+        run: ./scripts/build.mjs appimage AMD64
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: appimage-amd64
+          path: ./out/*
+
+  build-windows:
+    name: Build (Windows)
+    runs-on: ubuntu-latest
+    container: node:lts-trixie
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+      - name: Install Dependencies
+        run: ./scripts/install-dependencies.mjs build windows
+      - name: Build
+        run: ./scripts/build.mjs zip windows
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: ./out/*
