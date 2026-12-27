@@ -25,3 +25,7 @@
 [submodule "dependencies/openal/src"]
 	path = dependencies/openal/src
 	url = https://github.com/kcat/openal-soft.git
+[submodule "archives"]
+	path = archives
+	url = https://gitea.thebrokenrail.com/minecraft-pi-reborn/archives.git
+	shallow = true
