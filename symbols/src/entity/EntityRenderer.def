@@ -1,0 +1,20 @@
+vtable 0x1075a8;
+vtable-size 0x10;
+
+size 0xc;
+constructor () = 0x62520;
+generate-custom-wrapper;
+
+// Pure virtual
+virtual-method void render(Entity *entity, float x, float y, float z, float rot, float a) = 0x8;
+virtual-method void onGraphicsReset() = 0xc;
+
+// Can be called without an EntityRenderer, just do EntityRenderer_bindTexture->get(false)(NULL, &file);
+method void bindTexture(const std::string &file) = 0x62540;
+
+property float shadow_radius = 0x4;
+property float shadow_strength = 0x8;
+
+// Globals
+static-property EntityRenderDispatcher *entityRenderDispatcher = 0x137bc0;
+static-method void renderFlat(const AABB &aabb) = 0x627c8;

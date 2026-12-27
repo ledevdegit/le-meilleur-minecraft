@@ -1,0 +1,10 @@
+{
+    "name": "lint",
+    "version": "1.0.0",
+    "dependencies": {
+        "@stylistic/eslint-plugin": "^5.7.1",
+        "eslint": "^9.39.2",
+        "globals": "^17.1.0",
+        "markdownlint-cli": "^0.47.0"
+    }
+}

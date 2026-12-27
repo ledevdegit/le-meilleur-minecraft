@@ -1,0 +1,240 @@
+CATEGORY Additions
+    COMMENT These control new features not present in the original game.
+    CATEGORY Chat
+        TRUE Implement Chat
+        FALSE Hide Chat Messages
+        TRUE Clear Old Chat Messages When Joining Worlds
+    CATEGORY Screens
+        TRUE Add Welcome Screen
+        TRUE Implement Create World Dialog
+    CATEGORY API
+        COMMENT These customize the official scripting API.
+        TRUE Implement RaspberryJuice API
+        TRUE Optimize API Sockets
+            COMMENT This allows each connection to handle more commands per tick.
+        TRUE Improve API Chat Messages
+    TRUE Add Buckets
+    TRUE Add Cake
+    TRUE Load Custom Skins
+        COMMENT This loads skins from the internet using the username.
+CATEGORY Creative Mode
+    CATEGORY Inventory
+        FALSE Expand Creative Mode Inventory
+            COMMENT This adds extra items to the inventory.
+        FALSE Maximize Creative Mode Inventory Stack Size
+        FALSE Force Survival Mode Inventory UI
+            COMMENT This enables the armor and crafting UI elements.
+        FALSE Force Survival Mode Inventory Behavior
+            COMMENT This allows collecting and dropping items.
+    FALSE Display Slot Count In Creative Mode
+    FALSE Remove Creative Mode Restrictions
+    TRUE Disable Hostile AI In Creative Mode
+    TRUE Stop Creative Players From Burning
+CATEGORY User Interface
+    CATEGORY Screens
+        CATEGORY Title
+            TRUE Add Title Screen Background
+            TRUE Improved Classic Title Screen
+            TRUE Add Splashes
+            TRUE Allow High-Resolution Title
+            TRUE Improved Classic Title Positioning
+            TRUE Use Updated Title
+        CATEGORY Options
+            TRUE Fix Options Screen
+                ADVANCED
+            TRUE Add Reborn Info To Options
+        TRUE Force Touch UI Inventory
+            COMMENT The non-touch inventory UI is extremely limited.
+        TRUE Fix Pause Menu
+        TRUE Display Date In Select World Screen
+        TRUE Enable Sign Screen
+        TRUE Implement "Quit and copy map" Button
+    CATEGORY HUD
+        COMMENT These customize the head-up display. This includes the health bar and toolbar.
+        TRUE Classic HUD
+            COMMENT This repositions HUD elements to match the Java Edition.
+        TRUE Translucent Toolbar
+        FALSE Food Overlay
+        TRUE Render Selected Item Text
+        TRUE F3 Debug Information
+        TRUE Hide Crosshair In Third-Person
+    CATEGORY Text
+        ADVANCED
+        TRUE Load Language Files
+        TRUE Add Missing Language Strings
+    FALSE Full Touch UI
+        COMMENT This does not add touchscreen support.
+    TRUE Force Touch UI Button Behavior
+        COMMENT This disables keyboard navigation in favor of more traditional behavior.
+    TRUE Improved Cursor Rendering
+    TRUE Remove Forced UI Lag
+    TRUE Improved Button Hover Behavior
+        COMMENT The original game only showed a hover effect when the mouse was pressed down.
+    TRUE Classic Item Count UI
+        COMMENT This repositions and rescales the item count to match the Java Edition.
+    TRUE Click Buttons On Mouse Down
+    TRUE Improved UI Scaling
+        COMMENT This improves scaling on HiDPI monitors.
+CATEGORY Rendering
+    CATEGORY Optimizations
+        TRUE Optimize Chunk Sorting
+            COMMENT This reduces lag spikes.
+        TRUE Optimize Frustum Culling
+        TRUE Use OpenGL Display Lists
+        FALSE Increase Render Chunk Size
+            COMMENT This improves performance but can cause lag spikes on some systems.
+        TRUE Multithreaded Chunk Rebuilding
+    CATEGORY Camera
+        TRUE Enable Camera Rendering
+        TRUE Render Camera Legs
+    CATEGORY Block Outline
+        TRUE Show Block Outlines
+        TRUE Replace Block Highlight With Outline
+        TRUE Hide Block Outline When UI Is Hidden
+    CATEGORY Debugging
+        FALSE Outline Entity Hitboxes
+        FALSE Outline Level Chunks
+        FALSE Outline Render Chunks
+    TRUE Display Nametags By Default
+    TRUE Disable V-Sync
+        COMMENT This may increase FPS but can cause screen tearing.
+    TRUE 3D Chest Model
+    TRUE Use Java Beta 1.3 Light Ramp
+    TRUE Render Fire In Third-Person
+        COMMENT This also affects non-player entities.
+    TRUE Improved Water Rendering
+        COMMENT This also affects other translucent blocks.
+    TRUE Proper OpenGL Buffer Generation
+    TRUE 3D Dropped Items
+    TRUE Render Entity Shadows
+    TRUE Render Vignette
+    TRUE Proper Entity Shading
+CATEGORY Textures
+    CATEGORY Tinting
+        FALSE Add Biome Colors To Grass
+            COMMENT This may negatively impact performance.
+        FALSE Disable Block Tinting
+            ADVANCED
+        TRUE Tint Tall Grass/Fern Items
+    CATEGORY Animation
+        TRUE Animated Water
+        TRUE Animated Lava
+        TRUE Animated Fire
+    TRUE Regenerate "gui_blocks" Atlas
+        ADVANCED
+    FALSE Animate "gui_blocks" Atlas
+        ADVANCED
+    FALSE Translucent Ice
+CATEGORY Input
+    COMMENT These customize how the game is controlled.
+    TRUE Disable Autojump By Default
+    TRUE Bind 'Q' Key To Item Dropping
+    TRUE Bind Common Toggleable Options To Function Keys
+    FALSE Disable Raw Mouse Motion
+        ADVANCED
+    FALSE Disable Speed Bridging
+    TRUE Enable Text Input
+        ADVANCED
+    TRUE Extend Supported Keycodes
+        ADVANCED
+    TRUE Block Tile Interaction When Sneaking
+    TRUE Implement Inventory Mouse Scrolling
+        COMMENT This only works for a subset of screens.
+CATEGORY Multiplayer
+    ADVANCED
+    TRUE Allow Joining Survival Mode Servers
+    TRUE External Server Support
+        COMMENT This allows connecting to servers outside the local network.
+    TRUE Improve Multiplayer Chunk Loading
+    TRUE Sanitize Usernames
+    TRUE Allow Servers To Overwrite Armor
+    TRUE Send Inventory To Server
+    TRUE Only Send Messages To Fully Connected Players
+CATEGORY Gameplay
+    CATEGORY World Generation
+        TRUE Generate Caves
+        FALSE Generate Tall Grass
+    TRUE Implement Death Messages
+    TRUE Implement Game-Mode Switching
+        ADVANCED
+    FALSE Force Mob Spawning
+    FALSE Force Day/Night Cycle
+    TRUE Implement Crafting Remainders
+        ADVANCED
+    TRUE Implement Sound Engine
+CATEGORY Bug Fixes
+    ADVANCED
+    CATEGORY Visual
+        TRUE Fix Held Item Caching
+        TRUE Fix Cobweb Lighting
+        TRUE Fix Furnace Screen Visual Bug
+        TRUE Text Rendering Fixes
+        TRUE Fix Carried Grass's Bottom Texture
+        TRUE Fix Screen Rendering When Hiding HUD
+        TRUE Fix Sugar Position In Hand
+        TRUE Fix Switching Perspective While Sneaking
+        TRUE Fix Held Item Poking Through Screen Overlay
+        TRUE Fix 3D Item Rendering With High-Resolution Textures
+        TRUE Fix Armor Screen Rendering When Player Is Dead/Hurt
+        TRUE Fix Rendering Newlines In Chat Messages
+        TRUE Fix Some Screens Resizing Incorrectly
+    CATEGORY Network
+        TRUE Patch RakNet Security Bug
+        TRUE Prevent Unnecessary Server Pinging
+        TRUE Fix Fire Syncing
+        TRUE Fix Sneaking Syncing
+        TRUE Fix Tile Entity Syncing
+        TRUE Properly Free Pending Players
+        TRUE Fix Spawn Position Syncing
+        TRUE Fix Containers Overwriting The Inventory
+        TRUE Reliable Block Placement On Servers
+        TRUE Prevent Removing Local Player
+        TRUE Correctly Handle Empty Slots When Receiving Inventory Data
+        TRUE Prevent Breaking Bedrock In Multiplayer
+        TRUE Fix High Fall Damage In Multiplayer
+    CATEGORY Input
+        TRUE Fix Bow & Arrow
+        TRUE Fix Attacking
+        TRUE Fix Escape Key Handling
+        TRUE Stop Locked Mouse From Interacting With HUD
+        TRUE Fix Blocks Not Breaking Instantly In Creative Mode
+    CATEGORY Gameplay
+        TRUE Fix Furnace Not Checking Item Auxiliary
+        TRUE Fix Pigmen Burning In The Sun
+        TRUE Fix Door Duplication
+        TRUE Fix Fire Immunity
+        TRUE Fix Sunlight Not Properly Setting Mobs On Fire
+        TRUE Fix Transferring Durability When Using Items
+        TRUE Fix Torch Placement
+        TRUE Fix Eggs Spawning Abnormally Healthy Chickens
+        TRUE Fix Dropping Armor On Death
+        TRUE Fix Dropping Items In Creative Mode On Death
+        TRUE Stop Doors And Trapdoors Closing When Updated
+        TRUE Fix Placing Blocks With Different Auxiliary Values
+    CATEGORY Crashes
+        TRUE Fix Crash When Generating Certain Seeds
+        TRUE Close Editor When Sign Is Destroyed
+        TRUE Fix Armor/Furnace Screen From Crashing On Death
+    CATEGORY API
+        TRUE Fix HUD When Spectating Other Players
+        TRUE Fix Crash When Spectated Entity Is Removed
+        TRUE Correctly Close API Sockets
+        TRUE Fix Moving Players With The API In Multiplayer
+    TRUE Fix Reloading Textures On Resize
+    TRUE Fix options.txt Loading/Saving
+    TRUE Fix Hanging When No Valid Spawn Point Exists
+    TRUE Force Saving Level Data On World Exit
+CATEGORY Logging
+    ADVANCED
+    FALSE Log FPS
+    TRUE Log Chat Messages
+    TRUE Log Game Status
+    TRUE Log RakNet Startup Errors
+CATEGORY Miscellaneous
+    TRUE Fullscreen Support
+    TRUE Screenshot Support
+    TRUE Add Camera Functionality
+    TRUE Update Default Options
+    TRUE Remove Chest Placement Restrictions
+    TRUE Sync Chunks To Disk After Saving
+        ADVANCED

@@ -1,0 +1,6 @@
+#include <stddef.h>
+
+@public@ const unsigned char @name@[] = {
+    @data@
+};
+@public@ const size_t @name@_len = sizeof(@name@);
