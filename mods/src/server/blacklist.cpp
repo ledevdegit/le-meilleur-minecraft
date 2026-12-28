@@ -48,7 +48,7 @@ void Blacklist::save() const {
     if (!blacklist_file) {
         ERR("Unable To Open %s For Saving", get_name(true).c_str());
     }
-    blacklist_file << "# " << get_name(true) << "; Each Line Is One IP Address" << std::endl;
+    blacklist_file << "# " << get_name(true) << "; Each Line Is One IP Address Or Pseudo" << std::endl;
     for (const std::string &ip : ips) {
         blacklist_file << ip << std::endl;
     }

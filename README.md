@@ -16,7 +16,8 @@ Jeu de construction et d'aventure dans l'esprit de Minecraft, basé sur le proje
 
 ## Statut
 
-Projet au démarrage — étape 1 en cours : le code de Reborn 3.0.4 est intégré, la compilation est automatisée par GitHub Actions.
+Étape 1 terminée : le code de Reborn 3.0.4 compile pour Linux et Windows (CI GitHub Actions).
+Étape 2 en cours : multijoueur Windows ↔ Linux, invitations et chat filtré.
 
 ## Compiler la version PC
 
@@ -32,6 +33,14 @@ node scripts/build.mjs appimage AMD64
 Sous Windows (via WSL) : `node scripts/build.mjs zip windows`.
 
 La documentation détaillée se trouve dans `docs/INSTALL.md`. Le workflow `.github/workflows/build.yml` compile automatiquement le jeu à chaque push (AppImage Linux et zip Windows).
+
+## Multijoueur (étape 2)
+
+- **Entre Windows et Linux** : les deux versions utilisent le même protocole de jeu, on peut jouer ensemble sur un même serveur dédié. (La version Windows a besoin de WSL pour fonctionner.)
+- **Invitations** : sur le serveur, mets `whitelist=true` dans `server.properties`, puis ajoute les IP ou les pseudos de tes amis dans `whitelist.txt` (une ligne par ami). Les joueurs non invités sont expulsés à la connexion.
+- **Chat filtré** : les messages contenant des liens ou des mots bloqués sont refusés **côté serveur**, donc pour tout le monde (Windows comme Linux).
+
+Lancement du serveur : lance le jeu avec l'option `--server` (voir `docs/DEDICATED_SERVER.md`).
 
 ## Crédits
 

@@ -169,6 +169,12 @@ static Player *ServerSideNetworkHandler_onReady_ClientGeneration_ServerSideNetwo
         // Log IP
         INFO("%s Has Joined (IP: %s)", username.c_str(), ip.c_str());
 
+        if (blacklist.is_white && !blacklist.contains(ip) && !blacklist.contains(username)) {
+            INFO("%s Is Not Whitelisted, Kicking", username.c_str());
+            server_kick((ServerPlayer *) player);
+            return nullptr;
+        }
+
         // Player Data
         if (should_save_player_data()) {
             _load_playerdata((ServerPlayer *) player);
