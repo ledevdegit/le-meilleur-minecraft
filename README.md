@@ -5,6 +5,7 @@ Jeu de construction et d'aventure dans l'esprit de Minecraft, basé sur le proje
 ## Objectifs
 
 - Une version moderne et légère, **sans le End ni le Nether**.
+- **Blocs récents (simples)** : une sélection de 8 cubes colorés inspirés des versions récentes, sans les blocs effrayants, avec des textures simples.
 - Jouable seul ou avec des amis : invitations et chat directement dans le jeu.
 - Compatible entre toutes les plateformes : PC (Windows, Mac, Linux), navigateur, Android et iOS.
 

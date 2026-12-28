@@ -1,3 +1,5 @@
+#include <string>
+
 #include <libreborn/patch.h>
 
 #include <symbols/Item.h>
@@ -7,6 +9,8 @@
 #include <symbols/AuxDataTileItem.h>
 #include <symbols/LocalPlayer.h>
 #include <symbols/Minecraft.h>
+#include <symbols/I18n.h>
+#include <symbols/Material.h>
 
 #include <mods/init/init.h>
 #include <mods/feature/feature.h>
@@ -134,8 +138,51 @@ static void LocalPlayer_die_injection(LocalPlayer_die_t original, LocalPlayer *s
     original(self, cause);
 }
 
+struct RecentBlock final : CustomTile {
+    RecentBlock(const int id, const int texture, const Material *material):
+        CustomTile(id, texture, material) {}
+};
+static const int recent_block_ids[] = {248, 249, 250, 251, 252, 253, 254, 255};
+static const char *recent_block_description_ids[] = {
+    "recent_amethyst", "recent_copper", "recent_moss", "recent_bamboo",
+    "recent_cherry", "recent_mangrove", "recent_glow_berries", "recent_azalea"
+};
+static const char *recent_block_names[] = {
+    "Amethyste (simple)", "Cuivre (simple)", "Mousse (simple)", "Bambou (simple)",
+    "Cerisier (simple)", "Mangrove (simple)", "Baies lumineuses (simple)", "Azalee (simple)"
+};
+static Tile *recent_blocks[8] = {};
+
+static void create_recent_blocks() {
+    const Tile *sources[] = {
+        Tile::glowingObsidian, Tile::lava, Tile::leaves, Tile::tallgrass,
+        Tile::topSnow, Tile::bedrock, Tile::ice, Tile::rock
+    };
+    for (int i = 0; i < 8; i++) {
+        recent_blocks[i] = (new RecentBlock(recent_block_ids[i], sources[i]->texture, sources[i]->material))->self;
+        recent_blocks[i]->init();
+        recent_blocks[i]->setDescriptionId(recent_block_description_ids[i]);
+    }
+}
+static void recent_blocks_language() {
+    for (int i = 0; i < 8; i++) {
+        I18n::_strings[std::string("tile.") + recent_block_description_ids[i] + ".name"] = recent_block_names[i];
+        I18n::_strings[std::string("item.") + recent_block_description_ids[i] + ".name"] = recent_block_names[i];
+    }
+}
+static void recent_blocks_creative_inventory(FillingContainer *inventory) {
+    for (Tile *tile : recent_blocks) {
+        if (tile != nullptr) {
+            inventory_add_item(inventory, tile);
+        }
+    }
+}
+
 // Init
 void init_creative() {
+    misc_run_on_tiles_setup(create_recent_blocks);
+    misc_run_on_language_setup(recent_blocks_language);
+    misc_run_on_creative_inventory_setup(recent_blocks_creative_inventory);
     // Add Extra Items To Creative Inventory (Only Replace Specific Function Call)
     if (feature_has("Expand Creative Mode Inventory", server_enabled)) {
         misc_run_on_creative_inventory_setup(Inventory_setupDefault_FillingContainer_addItem_injection);
