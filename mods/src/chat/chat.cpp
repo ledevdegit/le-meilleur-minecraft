@@ -1,4 +1,8 @@
+#include <algorithm>
+#include <cctype>
+
 #include <libreborn/patch.h>
+#include <libreborn/log.h>
 #include <libreborn/util/string.h>
 
 #include <symbols/ChatPacket.h>
@@ -90,11 +94,38 @@ void chat_handle_packet_send(const Minecraft *minecraft, ChatPacket *packet) {
     }
 }
 
+static std::string to_lower_ascii(const std::string &str) {
+    std::string ret = str;
+    std::transform(ret.begin(), ret.end(), ret.begin(), [](const unsigned char c) {
+        return (char) std::tolower(c);
+    });
+    return ret;
+}
+static bool chat_message_is_blocked(const char *message) {
+    const std::string text = to_lower_ascii(message);
+    if (text.find("http://") != std::string::npos || text.find("https://") != std::string::npos || text.find("www.") != std::string::npos) {
+        return true;
+    }
+    static const char *const blocked_words[] = {
+        "merde", "putain", "connard", "salaud", "fuck", "shit", "bitch", "fdp"
+    };
+    for (const char *word : blocked_words) {
+        if (text.find(word) != std::string::npos) {
+            return true;
+        }
+    }
+    return false;
+}
+
 // Handle ChatPacket Server-Side
 void ServerSideNetworkHandler_handle_ChatPacket_injection(ServerSideNetworkHandler *server_side_network_handler, const RakNet_RakNetGUID &rak_net_guid, ChatPacket *chat_packet) {
     const Player *player = server_side_network_handler->getPlayer(rak_net_guid);
     if (player != nullptr) {
         const char *message = chat_packet->message.c_str();
+        if (chat_message_is_blocked(message)) {
+            WARN("Blocked Chat Message From %s: %s", player->username.c_str(), message);
+            return;
+        }
         chat_send_message_to_clients(server_side_network_handler, player, message);
     }
 }
