@@ -51,6 +51,8 @@ static void Options_initDefaultValue_injection(Options_initDefaultValue_t origin
     // Default Graphics Settings
     options->fancy_graphics = true;
     options->ambient_occlusion = true;
+    // No Hostile Mobs By Default, Animals Still Spawn
+    options->game_difficulty = difficulty_peaceful;
     // Mute If Sound Data Is Missing
     if (info_sound_data_state != info_sound_data_loaded) {
         options->sound = 0;
