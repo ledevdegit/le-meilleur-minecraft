@@ -10,6 +10,7 @@
 #include <symbols/LocalPlayer.h>
 #include <symbols/Minecraft.h>
 #include <symbols/I18n.h>
+#include <symbols/Material.h>
 
 #include <mods/init/init.h>
 #include <mods/feature/feature.h>
@@ -137,6 +138,10 @@ static void LocalPlayer_die_injection(LocalPlayer_die_t original, LocalPlayer *s
     original(self, cause);
 }
 
+struct RecentBlock final : CustomTile {
+    RecentBlock(const int id, const int texture, const Material *material):
+        CustomTile(id, texture, material) {}
+};
 static const int recent_block_ids[] = {248, 249, 250, 251, 252, 253, 254, 255};
 static const char *recent_block_description_ids[] = {
     "recent_amethyst", "recent_copper", "recent_moss", "recent_bamboo",
@@ -154,15 +159,15 @@ static void create_recent_blocks() {
         Tile::topSnow, Tile::bedrock, Tile::ice, Tile::rock
     };
     for (int i = 0; i < 8; i++) {
-        Tile *tile = new Tile(recent_block_ids[i], sources[i]->texture, sources[i]->material);
-        tile->init();
-        tile->setDescriptionId(recent_block_description_ids[i]);
-        recent_blocks[i] = tile;
+        recent_blocks[i] = (new RecentBlock(recent_block_ids[i], sources[i]->texture, sources[i]->material))->self;
+        recent_blocks[i]->init();
+        recent_blocks[i]->setDescriptionId(recent_block_description_ids[i]);
     }
 }
 static void recent_blocks_language() {
     for (int i = 0; i < 8; i++) {
         I18n::_strings[std::string("tile.") + recent_block_description_ids[i] + ".name"] = recent_block_names[i];
+        I18n::_strings[std::string("item.") + recent_block_description_ids[i] + ".name"] = recent_block_names[i];
     }
 }
 static void recent_blocks_creative_inventory(FillingContainer *inventory) {
