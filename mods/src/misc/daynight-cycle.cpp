@@ -21,7 +21,7 @@ static bool has_read_flags = false;
     has_read_flags = true
 
 // Allow Overriding The Dimension
-static Dimension *DimensionFactory_createDefaultDimension_injection(DimensionFactory_createDefaultDimension_t original, LevelData *data) {
+static Dimension *DimensionFactory_createDefaultDimension_injection(MCPI_UNUSED DimensionFactory_createDefaultDimension_t original, MCPI_UNUSED LevelData *data) {
     if (!has_read_flags) {
         IMPOSSIBLE();
     } else if (force_daynight_cycle) {
@@ -29,8 +29,7 @@ static Dimension *DimensionFactory_createDefaultDimension_injection(DimensionFac
     } else if (force_no_daynight_cycle) {
         return Dimension::getNew(0);
     } else {
-        // Call Original Method
-        return original(data);
+        return Dimension::getNew(0);
     }
 }
 

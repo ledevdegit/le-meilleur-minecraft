@@ -6,6 +6,7 @@ Jeu de construction et d'aventure dans l'esprit de Minecraft, basé sur le proje
 
 - Une version moderne et légère, **sans le End ni le Nether**.
 - **Sans monstres** : le jeu démarre directement sans monstres, les animaux (poulet, vache, cochon, mouton) restent.
+- **Ambiance douce** : le jeu est toujours en journée, sans ombres sombres.
 - Jouable seul ou avec des amis : invitations et chat directement dans le jeu.
 - Compatible entre toutes les plateformes : PC (Windows, Mac, Linux), navigateur, Android et iOS.
 
