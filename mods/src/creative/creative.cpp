@@ -154,8 +154,7 @@ static void create_recent_blocks() {
         Tile::topSnow, Tile::bedrock, Tile::ice, Tile::rock
     };
     for (int i = 0; i < 8; i++) {
-        Tile *tile = new Tile;
-        tile->constructor_one(recent_block_ids[i], sources[i]->texture, sources[i]->material);
+        Tile *tile = new Tile(recent_block_ids[i], sources[i]->texture, sources[i]->material);
         tile->init();
         tile->setDescriptionId(recent_block_description_ids[i]);
         recent_blocks[i] = tile;
