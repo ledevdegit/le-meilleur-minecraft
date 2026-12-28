@@ -38,7 +38,7 @@ struct RebornServerProperties : ServerProperties {
     const ServerProperty<int> max_players = ServerProperty(*this, "max-players", 4, "Maximum Player Count");
     const ServerProperty<bool> enable_whitelist = ServerProperty(*this, "whitelist", false, "Enable Whitelist");
     const ServerProperty<bool> death_messages = ServerProperty(*this, "death-messages", true, "Enable Death Messages");
-    const ServerProperty<bool> generate_caves = ServerProperty(*this, "generate-caves", true, "Generate Caves");
+    const ServerProperty<bool> generate_caves = ServerProperty(*this, "generate-caves", false, "Generate Caves");
     const ServerProperty<bool> generate_tall_grass = ServerProperty(*this, "generate-tall-grass", false, "Generate Tall Grass");
     const ServerProperty<bool> player_data = ServerProperty(*this, "track-player-data", false, "Save/Load Player Data");
     const ServerProperty<bool> is_vanilla_compatible = ServerProperty(*this, "is-vanilla-compatible", false, "Whether The Server Is Compatible With Vanilla Clients");
